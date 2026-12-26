@@ -42,6 +42,13 @@ function assertValidEntry(text: string): void {
       throw new Error(`entry must contain ${phrase}`);
     }
   }
+  // Deadpan guard: a muttered bargain stays short. More than
+  // 25 words reads as an explanation, which criterion 5
+  // penalizes, so fail loudly instead of emitting it.
+  const words = text.trim().split(/\s+/).length;
+  if (words > 25) {
+    throw new Error(`entry has ${words} words, over the 25-word guard`);
+  }
 }
 
 assertValidEntry(entry);
